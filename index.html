@@ -12,22 +12,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
 
 :root {
-  --bg: #0b0f14;
-  --bg-elevated: #111721;
-  --card-bg: #0f151d;
-  --card-hover: #141b25;
-  --text: #e6edf3;
-  --text-strong: #ffffff;
-  --muted: #8b949e;
-  --muted-dim: #6b7280;
-  --border: #1f2937;
-  --border-strong: #30363d;
-  --primary: #2f81f7;
-  --primary-hover: #4a92f8;
-  --accent: #2f81f7;
-  --accent-dim: #1f4a8a;
-  --success: #3fb950;
-  --danger: #f85149;
+  --bg: #0F172A;
+  --bg-elevated: #1E293B;
+  --card-bg: #1E293B;
+  --card-hover: #263449;
+  --text: #F8FAFC;
+  --text-strong: #FFFFFF;
+  --muted: #94A3B8;
+  --muted-dim: #64748B;
+  --border: #334155;
+  --border-strong: #475569;
+  --primary: #06B6D4;
+  --primary-hover: #22D3EE;
+  --accent: #06B6D4;
+  --accent-dim: #0E7490;
+  --success: #10B981;
+  --danger: #EF4444;
+  --gold: #F59E0B;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,455 +47,136 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(47, 129, 247, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 129, 247, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
   pointer-events: none;
   z-index: 0;
 }
 
-/* NAV */
 nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(11, 15, 20, 0.85);
-  backdrop-filter: blur(12px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 100;
 }
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  cursor: pointer;
-  color: var(--text-strong);
-}
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.5px; cursor: pointer; color: var(--text-strong); }
 .logo img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
 .nav-links { display: flex; gap: 28px; align-items: center; }
-.nav-links span, .nav-links a {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s;
-  text-decoration: none;
-}
-.nav-links span:hover, .nav-links a:hover { color: var(--text-strong); }
-.nav-cta {
-  background: var(--primary);
-  color: #fff !important;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
+.nav-links span, .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--muted); cursor: pointer; transition: color 0.2s; text-decoration: none; }
+.nav-links span:hover, .nav-links a:hover { color: var(--accent); }
+.nav-cta { background: var(--primary); color: #0F172A !important; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; }
 .nav-cta:hover { background: var(--primary-hover); }
 .menu-btn { display: none; cursor: pointer; font-size: 1.5rem; color: var(--text); }
-.drawer-overlay {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(0,0,0,0.6); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
-}
+.drawer-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-.drawer {
-  position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
-  background: var(--bg-elevated); z-index: 1001; transition: right 0.3s;
-  padding: 30px; display: flex; flex-direction: column; gap: 20px;
-  border-left: 1px solid var(--border-strong);
-}
+.drawer { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background: var(--bg-elevated); z-index: 1001; transition: right 0.3s; padding: 30px; display: flex; flex-direction: column; gap: 20px; border-left: 1px solid var(--accent); }
 .drawer.open { right: 0; }
 .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .drawer-link { font-weight: 600; font-size: 1.05rem; cursor: pointer; color: var(--text); }
 .drawer-link:hover { color: var(--accent); }
 
-/* WATERMARK */
-.watermark {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70vw;
-  max-width: 480px;
-  opacity: 0.025;
-  filter: blur(2px);
-  pointer-events: none;
-  z-index: 0;
-}
+.watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70vw; max-width: 480px; opacity: 0.03; filter: blur(2px); pointer-events: none; z-index: 0; }
 
-/* LAYOUT */
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 60px 20px;
-  min-height: 80vh;
-  position: relative;
-  z-index: 1;
-}
-h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -1px;
-  margin-bottom: 20px;
-  color: var(--text-strong);
-}
-h2 {
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  margin-bottom: 20px;
-  color: var(--text-strong);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  display: inline-block;
-}
+.container { max-width: 1000px; margin: 0 auto; padding: 60px 20px; min-height: 80vh; position: relative; z-index: 1; }
+h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -1px; margin-bottom: 20px; color: var(--text-strong); }
+h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 20px; color: var(--text-strong); padding-bottom: 10px; border-bottom: 1px solid var(--border); display: inline-block; }
 h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; color: var(--text-strong); }
 p { color: var(--muted); font-size: 1rem; margin-bottom: 24px; }
-.hook {
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: var(--text);
-  border-left: 2px solid var(--accent);
-  padding-left: 16px;
-  margin-bottom: 32px;
-  font-style: italic;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 16px;
-}
-.eyebrow::before {
-  content: '';
-  width: 20px;
-  height: 1px;
-  background: var(--accent);
-}
+.hook { font-size: 1.05rem; font-weight: 400; color: var(--text); border-left: 2px solid var(--accent); padding-left: 16px; margin-bottom: 32px; font-style: italic; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+.eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
 
-/* BUTTONS */
-button {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 11px 20px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.92rem;
-  cursor: pointer;
-  transition: all 0.15s;
-  display: inline-block;
-  text-align: center;
-  font-family: inherit;
-}
+button { background: var(--primary); color: #0F172A; border: none; padding: 11px 20px; border-radius: 6px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.15s; display: inline-block; text-align: center; font-family: inherit; }
 button:hover { background: var(--primary-hover); }
 button:active { transform: scale(0.98); }
-button:disabled { background: var(--border-strong); color: var(--muted-dim); cursor: not-allowed; }
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-}
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(47, 129, 247, 0.06);
-}
+button:disabled { background: var(--border); color: var(--muted-dim); cursor: not-allowed; }
+.btn-outline { background: transparent; border: 1px solid var(--border-strong); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(6, 182, 212, 0.08); }
 .btn-danger { background: var(--danger); color: white; }
-.btn-danger:hover { background: #d63831; }
-.btn-success { background: var(--success); color: white; }
-.btn-success:hover { background: #2ea043; }
+.btn-danger:hover { background: #dc2626; }
+.btn-success { background: var(--success); color: #0F172A; }
+.btn-success:hover { background: #34d399; }
 .btn-wa { background: #25D366; color: white; }
 .btn-wa:hover { background: #1fb855; }
+.btn-gold { background: var(--gold); color: #0F172A; }
+.btn-gold:hover { background: #d97706; }
 .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
 
-/* TABS */
-.tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-}
-.tab {
-  padding: 10px 18px;
-  font-weight: 500;
-  cursor: pointer;
-  color: var(--muted);
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  font-size: 0.9rem;
-  width: auto;
-  border-radius: 0;
-  margin-bottom: -1px;
-}
-.tab.active {
-  color: var(--text-strong);
-  border-bottom-color: var(--accent);
-  background: transparent;
-}
+.tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tab { padding: 10px 18px; font-weight: 500; cursor: pointer; color: var(--muted); background: transparent; border: none; border-bottom: 2px solid transparent; font-size: 0.9rem; width: auto; border-radius: 0; margin-bottom: -1px; }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); background: transparent; }
 .tab:hover:not(.active) { color: var(--text); background: transparent; }
 
-/* FORMS */
-input, textarea {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  margin-bottom: 16px;
-  outline: none;
-  transition: border-color 0.15s;
-  background: var(--bg);
-  color: var(--text);
-}
+input, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--border-strong); border-radius: 6px; font-family: inherit; font-size: 0.92rem; margin-bottom: 16px; outline: none; transition: border-color 0.15s; background: var(--bg); color: var(--text); }
 input:focus, textarea:focus { border-color: var(--accent); }
-label {
-  font-size: 0.82rem;
-  font-weight: 500;
-  margin-bottom: 6px;
-  display: block;
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
+label { font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.5px; }
+.checkbox-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.checkbox-row input[type="checkbox"] { width: auto; margin: 0; }
+.checkbox-row label { margin: 0; text-transform: none; font-family: 'Inter', sans-serif; letter-spacing: 0; font-size: 0.92rem; color: var(--text); cursor: pointer; }
 
-/* CARDS with corner ticks */
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 28px;
-  margin-bottom: 20px;
-  position: relative;
-}
-.card::before,
-.card::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: var(--accent);
-  border-style: solid;
-}
-.card::before {
-  top: -1px; left: -1px;
-  border-width: 2px 0 0 2px;
-  border-top-left-radius: 8px;
-}
-.card::after {
-  bottom: -1px; right: -1px;
-  border-width: 0 2px 2px 0;
-  border-bottom-right-radius: 8px;
-}
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 28px; margin-bottom: 20px; position: relative; }
+.card::before, .card::after { content: ''; position: absolute; width: 8px; height: 8px; border-color: var(--accent); border-style: solid; }
+.card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+.card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
 
-/* STATUS PILLS */
-.pill {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 4px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 1px solid;
-}
-.pill.pending { background: rgba(250, 204, 21, 0.08); color: #fbbf24; border-color: rgba(250, 204, 21, 0.25); }
-.pill.confirmed, .pill.sealed { background: rgba(63, 185, 80, 0.08); color: #3fb950; border-color: rgba(63, 185, 80, 0.25); }
-.pill.declined, .pill.denied { background: rgba(248, 81, 73, 0.08); color: #f85149; border-color: rgba(248, 81, 73, 0.25); }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid; }
+.pill.pending { background: rgba(245, 158, 11, 0.1); color: var(--gold); border-color: rgba(245, 158, 11, 0.3); }
+.pill.confirmed, .pill.sealed { background: rgba(16, 185, 129, 0.1); color: var(--success); border-color: rgba(16, 185, 129, 0.3); }
+.pill.declined, .pill.denied { background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+.pill.verified { background: rgba(245, 158, 11, 0.12); color: var(--gold); border-color: rgba(245, 158, 11, 0.35); }
 
-/* PAPER DOCUMENT — white for PDF */
-.document-paper {
-  background-color: #ffffff;
-  border: 1px solid var(--border-strong);
-  padding: 40px 30px;
-  border-radius: 4px;
-  margin-bottom: 32px;
-  font-family: 'Merriweather', 'Georgia', serif;
-  color: #1a1a1a;
-}
-.document-paper h1 {
-  font-size: 1.5rem;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 30px;
-  border-bottom: 2px solid #000;
-  padding-bottom: 15px;
-  font-family: 'Inter', sans-serif;
-  color: #000;
-}
+.document-paper { background-color: #ffffff; border: 1px solid var(--border-strong); padding: 40px 30px; border-radius: 4px; margin-bottom: 32px; font-family: 'Merriweather', 'Georgia', serif; color: #1a1a1a; }
+.document-paper h1 { font-size: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px; border-bottom: 2px solid #000; padding-bottom: 15px; font-family: 'Inter', sans-serif; color: #000; }
 .document-paper .field { margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6; }
-.document-paper .field strong {
-  font-family: 'Inter', sans-serif;
-  text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 1px;
-  color: #555;
-  display: block;
-  margin-bottom: 4px;
-}
-.document-paper .field .underline {
-  border-bottom: 1px solid #000;
-  padding-bottom: 4px;
-  display: block;
-  min-height: 24px;
-}
-.document-paper .receipt-text {
-  font-style: italic;
-  padding: 16px;
-  border-left: 3px solid #000;
-  background: #f8fafc;
-  margin-top: 8px;
-  font-size: 1rem;
-}
-.document-paper .signatures {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  margin-top: 40px;
-}
-.document-paper .signature-box {
-  width: 100%;
-  border-top: 1px solid #000;
-  padding-top: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
+.document-paper .field strong { font-family: 'Inter', sans-serif; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; color: #555; display: block; margin-bottom: 4px; }
+.document-paper .field .underline { border-bottom: 1px solid #000; padding-bottom: 4px; display: block; min-height: 24px; }
+.document-paper .receipt-text { font-style: italic; padding: 16px; border-left: 3px solid #000; background: #f8fafc; margin-top: 8px; font-size: 1rem; }
+.document-paper .signatures { display: flex; flex-direction: column; gap: 30px; margin-top: 40px; }
+.document-paper .signature-box { width: 100%; border-top: 1px solid #000; padding-top: 8px; font-family: 'Inter', sans-serif; font-size: 0.75rem; text-transform: uppercase; }
 
-/* LEADERBOARD */
-.leaderboard-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
+.leaderboard-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
 .leaderboard-item:last-child { border-bottom: none; }
-.leaderboard-rank {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-width: 36px;
-  color: var(--accent);
-}
-.leaderboard-rank.first { color: #d4a017; }
-.leaderboard-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--border-strong);
-  color: var(--text-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 1rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-}
+.leaderboard-rank { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 600; min-width: 36px; color: var(--accent); }
+.leaderboard-rank.first { color: var(--gold); }
+.leaderboard-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--border-strong); color: var(--text-strong); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem; flex-shrink: 0; overflow: hidden; border: 1px solid var(--border-strong); }
 .leaderboard-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .leaderboard-info { flex: 1; min-width: 0; }
 .leaderboard-info .name { font-weight: 600; color: var(--text-strong); }
 .leaderboard-info .handle { font-size: 0.85rem; color: var(--muted); }
 .leaderboard-info .tagline { font-size: 0.8rem; color: var(--muted-dim); font-style: italic; margin-top: 2px; }
-.leaderboard-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-strong);
-}
+.leaderboard-count { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
 
-/* PROFILE */
 .profile-header { display: flex; gap: 24px; align-items: center; }
-.profile-avatar-large {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: var(--border-strong);
-  color: var(--text-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 1.75rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-}
+.profile-avatar-large { width: 88px; height: 88px; border-radius: 50%; background: var(--border-strong); color: var(--text-strong); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.75rem; flex-shrink: 0; overflow: hidden; border: 2px solid var(--border-strong); }
+.profile-avatar-large.verified { border-color: var(--gold); box-shadow: 0 0 20px rgba(245, 158, 11, 0.25); }
 .profile-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
 
-/* FAQ */
+.social-link { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.9rem; }
+.social-link:hover { color: var(--accent); }
+.social-link .icon { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); min-width: 60px; text-transform: uppercase; letter-spacing: 1px; }
+.social-link .arrow { margin-left: auto; color: var(--muted); }
+
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.stat-box { text-align: center; padding: 16px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-elevated); position: relative; }
+.stat-box::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+.stat-num { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
 .faq-item { border-bottom: 1px solid var(--border); }
-.faq-q {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 20px 0;
-  font-family: inherit;
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--text);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
+.faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 0; font-family: inherit; font-size: 0.98rem; font-weight: 500; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .faq-q:hover { color: var(--accent); background: none; }
-.faq-icon {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.25rem;
-  color: var(--accent);
-  transition: transform 0.2s;
-  font-weight: 400;
-}
+.faq-icon { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; color: var(--accent); transition: transform 0.2s; font-weight: 400; }
 .faq-item.open .faq-icon { transform: rotate(45deg); }
-.faq-a {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--muted); font-size: 0.92rem; }
 .faq-item.open .faq-a { max-height: 400px; padding-bottom: 20px; }
 
-/* MONO */
 .mono { font-family: 'JetBrains Mono', monospace; }
 
-/* FOOTER */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 36px 20px;
-  text-align: center;
-  margin-top: 60px;
-  background: var(--bg);
-  position: relative;
-  z-index: 1;
-}
+footer { border-top: 1px solid var(--border); padding: 36px 20px; text-align: center; margin-top: 60px; background: var(--bg); position: relative; z-index: 1; }
 footer p { margin: 0; font-size: 0.82rem; color: var(--muted-dim); }
 footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
 
-/* PRINT */
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
   body::before { display: none !important; }
@@ -504,7 +186,6 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
   .document-paper { border: none !important; padding: 0 !important; margin: 0 !important; }
 }
 
-/* RESPONSIVE */
 @media (min-width: 768px) {
   nav { padding: 18px 40px; }
   .container { padding: 80px 24px; }
@@ -521,6 +202,7 @@ footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
   .nav-links { display: none; }
   .menu-btn { display: block; }
   .profile-header { flex-direction: column; text-align: center; }
+  .stats-row { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -533,6 +215,8 @@ const { useState, useEffect } = React;
 const SUPABASE_URL = 'https://cpwfezdxdvuctacayjqh.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNwd2ZlemR4ZHZ1Y3RhY2F5anFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1OTY4MzgsImV4cCI6MjEwODE3MjgzOH0.2zMpGeU2as25QTpciIe_Ag5jYmVRsu8GdMLN7dajTmc';
 const SHANNON_URL = 'https://shannon-4un.pages.dev';
+const TRUST_WALLET = 'TEzCeAJVjGd18o2JEmUQGcFAzZErUUJs6A';
+const VERIFY_PAYMENT_URL = `${SUPABASE_URL}/functions/v1/verify-payment`;
 
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -549,6 +233,14 @@ function generateHash(text) {
 function getInitials(name) {
   if (!name) return '?';
   return name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+}
+
+function maskEmail(email) {
+  if (!email) return '';
+  const [local, domain] = email.split('@');
+  if (!domain) return email;
+  const masked = local.length <= 2 ? local[0] + '***' : local[0] + '***' + local.slice(-1);
+  return `${masked}@${domain}`;
 }
 
 function App() {
@@ -585,10 +277,7 @@ function App() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    setSession(null);
-    setProfile(null);
-    setCurrentPage('home');
-    setMenuOpen(false);
+    setSession(null); setProfile(null); setCurrentPage('home'); setMenuOpen(false);
   };
 
   const navigateTo = (page) => { setCurrentPage(page); setMenuOpen(false); window.scrollTo(0, 0); };
@@ -608,6 +297,7 @@ function App() {
       if (!profile) return <ProfileSetupPage session={session} onComplete={() => loadProfile(session.user.id)} />;
       if (currentPage === 'create') return <CreateReceiptPage session={session} onDone={() => navigateTo('dashboard')} />;
       if (currentPage === 'profile') return <ProfilePage session={session} profile={profile} onUpdate={() => loadProfile(session.user.id)} />;
+      if (currentPage === 'verify') return <VerifyBadgePage session={session} profile={profile} onDone={() => { loadProfile(session.user.id); navigateTo('dashboard'); }} />;
       return <Dashboard session={session} profile={profile} navigateTo={navigateTo} />;
     }
     switch (currentPage) {
@@ -615,6 +305,7 @@ function App() {
       case 'auth': return <AuthPage onLogin={setSession} />;
       case 'about': return <AboutPage />;
       case 'faq': return <FAQPage />;
+      case 'pricing': return <PricingPage navigateTo={navigateTo} session={session} />;
       default: return <HomePage navigateTo={navigateTo} session={session} />;
     }
   };
@@ -633,6 +324,7 @@ function App() {
           <span onClick={() => navigateTo('home')}>Home</span>
           <span onClick={() => navigateTo('about')}>About</span>
           <span onClick={() => navigateTo('faq')}>FAQ</span>
+          <span onClick={() => navigateTo('pricing')}>Pricing</span>
           <a href={SHANNON_URL} target="_blank" rel="noopener">Shannon ↗</a>
           {!session ? (
             <span className="nav-cta" onClick={() => navigateTo('auth')}>Sign In</span>
@@ -659,6 +351,7 @@ function App() {
         <div className="drawer-link" onClick={() => navigateTo('home')}>Home</div>
         <div className="drawer-link" onClick={() => navigateTo('about')}>About</div>
         <div className="drawer-link" onClick={() => navigateTo('faq')}>FAQ</div>
+        <div className="drawer-link" onClick={() => navigateTo('pricing')}>Pricing</div>
         <a className="drawer-link" href={SHANNON_URL} target="_blank" rel="noopener" style={{color:'inherit',textDecoration:'none'}}>Shannon ↗</a>
         {session ? (
           <>
@@ -728,7 +421,7 @@ function HomePage({ navigateTo, session }) {
               {entry.profile.avatar_url ? <img src={entry.profile.avatar_url} alt="" /> : getInitials(entry.profile.display_name || entry.profile.handle)}
             </div>
             <div className="leaderboard-info">
-              <div className="name">{entry.profile.display_name || entry.profile.handle}</div>
+              <div className="name">{entry.profile.display_name || entry.profile.handle}{entry.profile.is_verified ? ' ✓' : ''}</div>
               <div className="handle">@{entry.profile.handle}</div>
               {entry.profile.tagline && <div className="tagline">"{entry.profile.tagline}"</div>}
             </div>
@@ -759,7 +452,7 @@ function HomePage({ navigateTo, session }) {
         </ul>
       </div>
 
-      <div className="card" style={{background:'rgba(47, 129, 247, 0.04)', borderColor:'var(--accent-dim)'}}>
+      <div className="card" style={{background:'rgba(6, 182, 212, 0.05)', borderColor:'var(--accent-dim)'}}>
         <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'16px'}}>
           <div style={{flex:1, minWidth:'220px'}}>
             <div className="eyebrow" style={{marginBottom:'8px'}}>Sister product</div>
@@ -799,7 +492,7 @@ function AboutPage() {
         </ul>
       </div>
 
-      <div className="card" style={{background:'rgba(47, 129, 247, 0.04)', borderColor:'var(--accent-dim)'}}>
+      <div className="card" style={{background:'rgba(6, 182, 212, 0.05)', borderColor:'var(--accent-dim)'}}>
         <div className="eyebrow" style={{marginBottom:'8px'}}>Our two products</div>
         <h3>Receipts and Shannon</h3>
         <p><strong style={{color:'var(--text-strong)'}}>Receipts</strong> proves <em>what happened</em>. <strong style={{color:'var(--text-strong)'}}>Shannon</strong> proves <em>what was agreed</em>.</p>
@@ -816,7 +509,8 @@ function FAQPage() {
     { q: "What exactly is a verified work receipt?", a: "It's a work record confirmed by the client via email. You fill in the role and description, your client receives a link, logs in with their exact email, and confirms. Once confirmed, it appears permanently on your public profile." },
     { q: "Do I need a wallet or crypto account?", a: "No. Receipts uses only email and password. No wallet, no MetaMask, no blockchain, no gas fees. Works in any browser." },
     { q: "Is it free?", a: "Yes — 100% free for individuals, forever. No limits on receipts. No hidden fees." },
-    { q: "How does the client confirm?", a: "You create the receipt with their email. Share the unique link via WhatsApp, Telegram, X, email, or copy-paste. They open it, log in with that exact email, review the document, and click Confirm." },
+    { q: "What's the verified badge?", a: "A gold badge on your profile that proves you've been verified by a real client. It costs $7.99 USDT (paid once, permanent). You must have at least 1 confirmed receipt to purchase it. Payment is verified on the Tron blockchain — no fake badges possible." },
+    { q: "How does the client confirm?", a: "You create the receipt with their email. Share the unique link via WhatsApp, Telegram, X, email, or copy-paste. They open it, log in with that exact email, review the document, and click Confirm. They can choose whether their email is visible on your profile." },
     { q: "What if the client uses a different email?", a: "The receipt only accepts confirmation from the exact email address you entered. If they try with a different email, they'll see 'Access denied'. This prevents anyone else from confirming on their behalf." },
     { q: "Can I export the receipt as PDF?", a: "Yes — once a receipt is confirmed, you can download a professional PDF with your details, the work description, the confirmation date, and a cryptographic fingerprint." },
     { q: "What's the connection to Shannon?", a: "Shannon is our sister product for sealed agreements — proving who agreed to what, and when. Receipts proves what happened; Shannon proves what was agreed. Together they form a complete trust layer." },
@@ -839,6 +533,128 @@ function FAQPage() {
             <div className="faq-a"><p style={{marginTop:'12px'}}>{f.a}</p></div>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function PricingPage({ navigateTo, session }) {
+  return (
+    <div className="container">
+      <div className="eyebrow" style={{display:'block', textAlign:'center'}}>Pricing</div>
+      <h1 style={{textAlign:'center', marginBottom:'12px'}}>Simple. Free, or $7.99.</h1>
+      <p style={{textAlign:'center', marginBottom:'48px', maxWidth:'600px', margin:'0 auto 48px'}}>
+        Receipts is free forever for individuals. The only paid feature is the Verified Badge — a one-time $7.99 to prove you're a real, verified builder.
+      </p>
+
+      <div style={{display:'grid', gridTemplateColumns:'1fr', gap:'20px', marginBottom:'40px'}}>
+        <div className="card">
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-start', flexWrap:'wrap', gap:'16px', marginBottom:'20px'}}>
+            <div>
+              <h3 style={{margin:0}}>Free</h3>
+              <p style={{margin:'4px 0 0', fontSize:'0.9rem'}}>For everyone</p>
+            </div>
+            <div className="mono" style={{fontSize:'2rem', fontWeight:600, color:'var(--text-strong)'}}>$0</div>
+          </div>
+          <ul style={{listStyle:'none', padding:0, margin:0}}>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> Unlimited work receipts
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> Public profile at /u/@yourhandle
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> Share via WhatsApp, Telegram, X, Email
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> PDF export (receipts + profile)
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> Social links on profile
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--success)'}}>✓</span> Leaderboard eligibility
+            </li>
+          </ul>
+          {!session && (
+            <button onClick={() => navigateTo('auth')} style={{width:'100%', marginTop:'20px'}}>Get Started Free</button>
+          )}
+        </div>
+
+        <div className="card" style={{borderColor:'var(--gold)'}}>
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-start', flexWrap:'wrap', gap:'16px', marginBottom:'20px'}}>
+            <div>
+              <div style={{display:'flex', alignItems:'center', gap:'10px', flexWrap:'wrap'}}>
+                <h3 style={{margin:0}}>Verified Badge</h3>
+                <span className="pill verified">✓ Verified</span>
+              </div>
+              <p style={{margin:'4px 0 0', fontSize:'0.9rem'}}>One-time payment · Permanent badge</p>
+            </div>
+            <div className="mono" style={{fontSize:'2rem', fontWeight:600, color:'var(--gold)'}}>$7.99</div>
+          </div>
+          <ul style={{listStyle:'none', padding:0, margin:0}}>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> Gold badge on your profile
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> Verified checkmark on leaderboard
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> "Verified since" date on your profile
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> Verified badge on all PDFs
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> Proves a real client has confirmed your work
+            </li>
+            <li style={{padding:'8px 0', color:'var(--muted)', display:'flex', gap:'10px', fontSize:'0.92rem'}}>
+              <span style={{color:'var(--gold)'}}>✓</span> Verified on-chain via TRON (no fakes possible)
+            </li>
+          </ul>
+
+          <div className="card" style={{background:'var(--bg)', marginTop:'20px', padding:'16px'}}>
+            <div style={{fontSize:'0.78rem', color:'var(--muted)', marginBottom:'8px', fontFamily:'JetBrains Mono', textTransform:'uppercase', letterSpacing:'1px'}}>Requirements</div>
+            <p style={{margin:0, fontSize:'0.88rem', color:'var(--text)'}}>You must have <strong>at least 1 confirmed receipt</strong> to purchase the badge. We don't sell badges to empty profiles.</p>
+          </div>
+
+          <div className="card" style={{background:'var(--bg)', marginTop:'12px', padding:'16px'}}>
+            <div style={{fontSize:'0.78rem', color:'var(--muted)', marginBottom:'8px', fontFamily:'JetBrains Mono', textTransform:'uppercase', letterSpacing:'1px'}}>Payment Wallet</div>
+            <div className="mono" style={{background:'var(--card-bg)', padding:'10px', borderRadius:'4px', border:'1px solid var(--gold)', color:'var(--gold)', fontSize:'0.78rem', wordBreak:'break-all', textAlign:'center'}}>
+              {TRUST_WALLET}
+            </div>
+            <p style={{margin:'10px 0 0', fontSize:'0.78rem', color:'var(--muted)'}}>Send exactly $7.99 USDT on TRON (TRC-20) network</p>
+          </div>
+
+          {session ? (
+            <button className="btn-gold" onClick={() => navigateTo('verify')} style={{width:'100%', marginTop:'20px'}}>Get Verified Badge →</button>
+          ) : (
+            <button onClick={() => navigateTo('auth')} style={{width:'100%', marginTop:'20px'}}>Sign In to Get Verified</button>
+          )}
+        </div>
+      </div>
+
+      <div className="card" style={{background:'rgba(6, 182, 212, 0.05)', borderColor:'var(--accent-dim)'}}>
+        <h2 style={{display:'block'}}>How payment verification works</h2>
+        <p>We don't trust screenshots or claims. We verify on the blockchain.</p>
+        <ul style={{listStyle:'none', padding:0}}>
+          <li style={{padding:'10px 0', display:'flex', gap:'12px', color:'var(--muted)'}}>
+            <span className="mono" style={{color:'var(--accent)', fontSize:'0.8rem', marginTop:'3px'}}>01</span>
+            <span>You send $7.99 USDT to our wallet on the TRON network</span>
+          </li>
+          <li style={{padding:'10px 0', display:'flex', gap:'12px', color:'var(--muted)'}}>
+            <span className="mono" style={{color:'var(--accent)', fontSize:'0.8rem', marginTop:'3px'}}>02</span>
+            <span>You paste the transaction hash (TXID) into your dashboard</span>
+          </li>
+          <li style={{padding:'10px 0', display:'flex', gap:'12px', color:'var(--muted)'}}>
+            <span className="mono" style={{color:'var(--accent)', fontSize:'0.8rem', marginTop:'3px'}}>03</span>
+            <span>Our server calls TronGrid API to verify the transaction is real, successful, and sent to the right wallet</span>
+          </li>
+          <li style={{padding:'10px 0', display:'flex', gap:'12px', color:'var(--muted)'}}>
+            <span className="mono" style={{color:'var(--accent)', fontSize:'0.8rem', marginTop:'3px'}}>04</span>
+            <span>If everything checks out, your badge turns on automatically in seconds</span>
+          </li>
+        </ul>
       </div>
     </div>
   );
@@ -879,7 +695,7 @@ function AuthPage({ onLogin, isSigning, signId }) {
       <div className="card" style={{width:'100%', maxWidth:'400px', marginTop:'40px'}}>
         <h2 style={{textAlign:'center', marginBottom:'24px', display:'block'}}>{isLogin ? 'Welcome back' : 'Create your account'}</h2>
         {isSigning && <p style={{textAlign:'center', color:'var(--accent)', fontSize:'0.88rem', fontWeight:'500'}}>Log in to review and confirm this receipt.</p>}
-        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', marginBottom:'16px', padding:'10px', background:'rgba(248, 81, 73, 0.08)', borderRadius:'6px', border:'1px solid rgba(248, 81, 73, 0.25)'}}>{error}</p>}
+        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', marginBottom:'16px', padding:'10px', background:'rgba(239, 68, 68, 0.1)', borderRadius:'6px', border:'1px solid rgba(239, 68, 68, 0.3)'}}>{error}</p>}
         <form onSubmit={handleAuth}>
           <label>Email</label>
           <input type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} required />
@@ -900,6 +716,10 @@ function ProfileSetupPage({ session, onComplete }) {
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
   const [tagline, setTagline] = useState('');
+  const [linkedin, setLinkedin] = useState('');
+  const [xUrl, setXUrl] = useState('');
+  const [github, setGithub] = useState('');
+  const [website, setWebsite] = useState('');
   const [avatarFile, setAvatarFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -924,7 +744,11 @@ function ProfileSetupPage({ session, onComplete }) {
     const { error: insertErr } = await supabase.from('profiles').insert({
       id: session.user.id, handle: cleanHandle,
       display_name: displayName || cleanHandle,
-      bio, tagline, avatar_url: avatarUrl
+      bio, tagline, avatar_url: avatarUrl,
+      linkedin_url: linkedin || null,
+      x_url: xUrl || null,
+      github_url: github || null,
+      website_url: website || null
     });
 
     if (insertErr) {
@@ -936,10 +760,10 @@ function ProfileSetupPage({ session, onComplete }) {
 
   return (
     <div className="container">
-      <div className="card" style={{maxWidth:'500px', margin:'40px auto'}}>
+      <div className="card" style={{maxWidth:'560px', margin:'40px auto'}}>
         <h2 style={{display:'block'}}>Create your profile</h2>
         <p style={{fontSize:'0.88rem'}}>This is how you'll appear to clients and on the leaderboard.</p>
-        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', padding:'10px', background:'rgba(248, 81, 73, 0.08)', borderRadius:'6px', border:'1px solid rgba(248, 81, 73, 0.25)'}}>{error}</p>}
+        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', padding:'10px', background:'rgba(239, 68, 68, 0.1)', borderRadius:'6px', border:'1px solid rgba(239, 68, 68, 0.3)'}}>{error}</p>}
         <form onSubmit={handleSave}>
           <label>Handle (unique)</label>
           <input type="text" placeholder="kangtaeyul" value={handle} onChange={e => setHandle(e.target.value)} required />
@@ -957,6 +781,14 @@ function ProfileSetupPage({ session, onComplete }) {
           <label>Profile picture (optional)</label>
           <input type="file" accept="image/*" onChange={e => setAvatarFile(e.target.files[0])} />
 
+          <div style={{marginTop:'24px', paddingTop:'20px', borderTop:'1px solid var(--border)'}}>
+            <label style={{color:'var(--accent)'}}>Social links (optional)</label>
+            <input type="url" placeholder="https://linkedin.com/in/username" value={linkedin} onChange={e => setLinkedin(e.target.value)} style={{marginTop:'10px'}} />
+            <input type="url" placeholder="https://x.com/username" value={xUrl} onChange={e => setXUrl(e.target.value)} />
+            <input type="url" placeholder="https://github.com/username" value={github} onChange={e => setGithub(e.target.value)} />
+            <input type="url" placeholder="https://yourwebsite.com" value={website} onChange={e => setWebsite(e.target.value)} />
+          </div>
+
           <button type="submit" disabled={saving} style={{width:'100%', marginTop:'16px'}}>{saving ? 'Saving...' : 'Create Profile'}</button>
         </form>
       </div>
@@ -968,11 +800,21 @@ function ProfilePage({ session, profile }) {
   const [editing, setEditing] = useState(false);
   const [bio, setBio] = useState(profile.bio || '');
   const [tagline, setTagline] = useState(profile.tagline || '');
+  const [linkedin, setLinkedin] = useState(profile.linkedin_url || '');
+  const [xUrl, setXUrl] = useState(profile.x_url || '');
+  const [github, setGithub] = useState(profile.github_url || '');
+  const [website, setWebsite] = useState(profile.website_url || '');
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
     setSaving(true);
-    await supabase.from('profiles').update({ bio, tagline }).eq('id', session.user.id);
+    await supabase.from('profiles').update({
+      bio, tagline,
+      linkedin_url: linkedin || null,
+      x_url: xUrl || null,
+      github_url: github || null,
+      website_url: website || null
+    }).eq('id', session.user.id);
     setSaving(false); setEditing(false); window.location.reload();
   };
 
@@ -980,11 +822,14 @@ function ProfilePage({ session, profile }) {
     <div className="container">
       <div className="card">
         <div className="profile-header">
-          <div className="profile-avatar-large">
+          <div className={`profile-avatar-large ${profile.is_verified ? 'verified' : ''}`}>
             {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : getInitials(profile.display_name || profile.handle)}
           </div>
           <div style={{flex:1}}>
-            <h2 style={{margin:0, display:'block'}}>{profile.display_name || profile.handle}</h2>
+            <div style={{display:'flex', alignItems:'center', gap:'10px', flexWrap:'wrap'}}>
+              <h2 style={{margin:0, display:'block'}}>{profile.display_name || profile.handle}</h2>
+              {profile.is_verified && <span className="pill verified">✓ Verified</span>}
+            </div>
             <p style={{margin:0, color:'var(--muted)'}}>@{profile.handle}</p>
             {profile.tagline && <p style={{margin:'8px 0 0', fontStyle:'italic'}}>"{profile.tagline}"</p>}
           </div>
@@ -995,6 +840,13 @@ function ProfilePage({ session, profile }) {
             <textarea value={bio} onChange={e => setBio(e.target.value)} rows="3" />
             <label>Tagline</label>
             <input value={tagline} onChange={e => setTagline(e.target.value)} />
+            <div style={{marginTop:'16px', paddingTop:'16px', borderTop:'1px solid var(--border)'}}>
+              <label style={{color:'var(--accent)'}}>Social links</label>
+              <input type="url" placeholder="LinkedIn URL" value={linkedin} onChange={e => setLinkedin(e.target.value)} style={{marginTop:'10px'}} />
+              <input type="url" placeholder="X URL" value={xUrl} onChange={e => setXUrl(e.target.value)} />
+              <input type="url" placeholder="GitHub URL" value={github} onChange={e => setGithub(e.target.value)} />
+              <input type="url" placeholder="Website" value={website} onChange={e => setWebsite(e.target.value)} />
+            </div>
             <div style={{display:'flex', gap:'12px', marginTop:'16px'}}>
               <button className="btn-outline" onClick={() => setEditing(false)}>Cancel</button>
               <button onClick={save} disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
@@ -1022,15 +874,12 @@ function CreateReceiptPage({ session, onDone }) {
   const [error, setError] = useState('');
 
   const create = async (e) => {
-    e.preventDefault();
-    setError('');
-    setSubmitting(true);
+    e.preventDefault(); setError(''); setSubmitting(true);
     const hash = generateHash(role + description + Date.now());
     const { error } = await supabase.from('receipts').insert({
       creator_id: session.user.id,
       party_b_email: partyBEmail.toLowerCase().trim(),
-      role: role,
-      description: description,
+      role, description,
       receipt_hash: hash,
       status: 'pending'
     });
@@ -1044,7 +893,7 @@ function CreateReceiptPage({ session, onDone }) {
       <div className="card" style={{maxWidth:'600px', margin:'40px auto'}}>
         <h2 style={{display:'block'}}>Create Receipt</h2>
         <p style={{fontSize:'0.88rem'}}>Your client will need to confirm this with their exact email.</p>
-        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', padding:'10px', background:'rgba(248, 81, 73, 0.08)', borderRadius:'6px', border:'1px solid rgba(248, 81, 73, 0.25)'}}>{error}</p>}
+        {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', padding:'10px', background:'rgba(239, 68, 68, 0.1)', borderRadius:'6px', border:'1px solid rgba(239, 68, 68, 0.3)'}}>{error}</p>}
         <form onSubmit={create}>
           <label>Client email (Party B)</label>
           <input type="email" placeholder="client@example.com" value={partyBEmail} onChange={e => setPartyBEmail(e.target.value)} required />
@@ -1105,10 +954,18 @@ function Dashboard({ session, profile, navigateTo }) {
         <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'32px', flexWrap:'wrap', gap:'16px'}}>
           <div>
             <div className="eyebrow" style={{marginBottom:'8px'}}>Dashboard</div>
-            <h1 style={{fontSize:'2rem', marginBottom:'4px'}}>@{profile.handle}</h1>
+            <div style={{display:'flex', alignItems:'center', gap:'12px', flexWrap:'wrap'}}>
+              <h1 style={{fontSize:'2rem', marginBottom:'4px'}}>@{profile.handle}</h1>
+              {profile.is_verified && <span className="pill verified">✓ Verified</span>}
+            </div>
             <p style={{margin:0, fontSize:'0.88rem'}}>{confirmedCount} confirmed receipts</p>
           </div>
-          <button onClick={() => navigateTo('create')}>+ New Receipt</button>
+          <div style={{display:'flex', gap:'10px', flexWrap:'wrap'}}>
+            {!profile.is_verified && confirmedCount > 0 && (
+              <button className="btn-gold" onClick={() => navigateTo('verify')}>Get Verified Badge · $7.99</button>
+            )}
+            <button onClick={() => navigateTo('create')}>+ New Receipt</button>
+          </div>
         </div>
 
         {receipts.length === 0 ? (
@@ -1118,7 +975,7 @@ function Dashboard({ session, profile, navigateTo }) {
             <div style={{display:'flex', justifyContent:'space-between', marginBottom:'12px', flexWrap:'wrap', gap:'10px'}}>
               <div>
                 <h3 style={{margin:0}}>{r.role}</h3>
-                <p style={{margin:0, fontSize:'0.82rem'}}>To: {r.party_b_email} · {new Date(r.created_at).toLocaleDateString()}</p>
+                <p style={{margin:0, fontSize:'0.82rem'}}>To: {r.show_client_email ? r.party_b_email : maskEmail(r.party_b_email)} · {new Date(r.created_at).toLocaleDateString()}</p>
               </div>
               <span className={`pill ${r.status}`}>{r.status}</span>
             </div>
@@ -1166,11 +1023,89 @@ function Dashboard({ session, profile, navigateTo }) {
   );
 }
 
+function VerifyBadgePage({ session, profile, onDone }) {
+  const [txHash, setTxHash] = useState('');
+  const [verifying, setVerifying] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  const verify = async (e) => {
+    e.preventDefault();
+    setError(''); setVerifying(true);
+    try {
+      const { data: { session: s } } = await supabase.auth.getSession();
+      const res = await fetch(VERIFY_PAYMENT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${s.access_token}`
+        },
+        body: JSON.stringify({ txHash: txHash.trim() })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Verification failed');
+      setSuccess(true);
+      setTimeout(() => onDone(), 2000);
+    } catch (e) {
+      setError(e.message);
+    }
+    setVerifying(false);
+  };
+
+  if (success) {
+    return (
+      <div className="container">
+        <div className="card" style={{maxWidth:'500px', margin:'40px auto', textAlign:'center'}}>
+          <h2 style={{display:'block'}}>✓ Verified</h2>
+          <p>Your badge is now live on your profile.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container">
+      <div className="card" style={{maxWidth:'560px', margin:'40px auto'}}>
+        <div className="eyebrow">Verified Badge</div>
+        <h1 style={{fontSize:'2rem', marginBottom:'12px'}}>Get verified</h1>
+        <p style={{fontSize:'0.92rem'}}>A gold badge on your profile proves a real client has confirmed your work. One-time payment, permanent badge.</p>
+
+        <div className="card" style={{background:'var(--bg-elevated)', marginTop:'20px'}}>
+          <h3>1. Send payment</h3>
+          <p style={{fontSize:'0.88rem', marginBottom:'12px'}}>Send exactly <strong style={{color:'var(--text-strong)'}}>$7.99 USDT (TRC-20)</strong> to:</p>
+          <div className="mono" style={{background:'var(--bg)', padding:'14px', borderRadius:'6px', border:'1px solid var(--accent)', wordBreak:'break-all', color:'var(--accent)', fontSize:'0.82rem', textAlign:'center', fontWeight:'600'}}>{TRUST_WALLET}</div>
+          <p style={{fontSize:'0.78rem', color:'var(--muted)', marginTop:'10px'}}>Make sure you're sending on the TRON (TRC-20) network. Do not send on any other chain.</p>
+        </div>
+
+        <div className="card" style={{background:'var(--bg-elevated)', marginTop:'16px'}}>
+          <h3>2. Get your transaction hash</h3>
+          <p style={{fontSize:'0.88rem'}}>After sending, copy the transaction hash (TXID) from your wallet or from <a href="https://tronscan.org" target="_blank" rel="noopener" style={{color:'var(--accent)'}}>tronscan.org</a>.</p>
+        </div>
+
+        <div className="card" style={{background:'var(--bg-elevated)', marginTop:'16px'}}>
+          <h3>3. Verify it here</h3>
+          {error && <p style={{color:'var(--danger)', fontSize:'0.88rem', padding:'10px', background:'rgba(239, 68, 68, 0.1)', borderRadius:'6px', border:'1px solid rgba(239, 68, 68, 0.3)', marginBottom:'12px'}}>{error}</p>}
+          <form onSubmit={verify}>
+            <label>Transaction hash</label>
+            <input type="text" placeholder="Paste TXID here" value={txHash} onChange={e => setTxHash(e.target.value)} required />
+            <button type="submit" disabled={verifying} style={{width:'100%'}}>{verifying ? 'Verifying on blockchain...' : 'Verify & Activate Badge'}</button>
+          </form>
+        </div>
+
+        <p style={{fontSize:'0.82rem', color:'var(--muted)', marginTop:'20px'}}>
+          ⚠️ Payment must go to the exact wallet above on TRON (TRC-20). Sending to any other wallet or chain = lost funds. We verify on-chain — no fakes possible.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function SigningPage({ receiptId, session }) {
   const [receipt, setReceipt] = useState(null);
   const [creator, setCreator] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showEmail, setShowEmail] = useState(false);
 
   useEffect(() => { fetchReceipt(); }, [receiptId]);
 
@@ -1190,11 +1125,12 @@ function SigningPage({ receiptId, session }) {
   const handleAction = async (decision) => {
     const { error } = await supabase.from('receipts').update({
       status: decision === 'confirmed' ? 'confirmed' : 'declined',
-      party_b_action_at: new Date().toISOString()
+      party_b_action_at: new Date().toISOString(),
+      show_client_email: decision === 'confirmed' ? showEmail : false
     }).eq('id', receipt.id);
     if (error) alert(error.message);
     else {
-      setReceipt({ ...receipt, status: decision === 'confirmed' ? 'confirmed' : 'declined', party_b_action_at: new Date().toISOString() });
+      setReceipt({ ...receipt, status: decision === 'confirmed' ? 'confirmed' : 'declined', party_b_action_at: new Date().toISOString(), show_client_email: decision === 'confirmed' ? showEmail : false });
     }
   };
 
@@ -1229,11 +1165,20 @@ function SigningPage({ receiptId, session }) {
         </div>
       </div>
 
-      <div className="no-print" style={{display:'flex', gap:'12px', maxWidth:'400px', margin:'0 auto', flexDirection:'column'}}>
+      <div className="no-print" style={{maxWidth:'400px', margin:'0 auto'}}>
         {receipt.status === 'pending' ? (
           <>
-            <button className="btn-success" onClick={() => handleAction('confirmed')}>Confirm This Work</button>
-            <button className="btn-danger" onClick={() => handleAction('declined')}>Decline</button>
+            <div className="checkbox-row">
+              <input type="checkbox" id="showEmail" checked={showEmail} onChange={e => setShowEmail(e.target.checked)} />
+              <label htmlFor="showEmail">Show my email on this receipt</label>
+            </div>
+            <p style={{fontSize:'0.78rem', color:'var(--muted)', marginBottom:'16px', textAlign:'center'}}>
+              {showEmail ? 'Your full email will be visible on the builder\'s profile.' : 'Your email will be masked (e.g., f***@domain.com) to protect your privacy.'}
+            </p>
+            <div style={{display:'flex', gap:'12px', flexDirection:'column'}}>
+              <button className="btn-success" onClick={() => handleAction('confirmed')}>Confirm This Work</button>
+              <button className="btn-danger" onClick={() => handleAction('declined')}>Decline</button>
+            </div>
           </>
         ) : (
           <div style={{textAlign:'center', padding:'20px', background:'var(--bg-elevated)', borderRadius:'8px', border:'1px solid var(--border)'}}>
@@ -1251,6 +1196,7 @@ function PublicProfilePage({ handle }) {
   const [profile, setProfile] = useState(null);
   const [receipts, setReceipts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [printMode, setPrintMode] = useState(null);
 
   useEffect(() => { load(); }, [handle]);
 
@@ -1264,42 +1210,154 @@ function PublicProfilePage({ handle }) {
     setLoading(false);
   };
 
+  const printReceipt = (receipt) => {
+    setPrintMode({ type: 'receipt', receipt });
+    setTimeout(() => window.print(), 300);
+  };
+
+  const printProfile = () => {
+    setPrintMode({ type: 'profile' });
+    setTimeout(() => window.print(), 300);
+  };
+
   if (loading) return <div className="container"><h2>Loading...</h2></div>;
   if (!profile) return <div className="container"><h2>Profile not found</h2><p><a href="/" style={{color:'var(--accent)'}}>Back to home</a></p></div>;
 
+  const uniqueClients = new Set(receipts.map(r => r.party_b_email)).size;
+  const verifiedSince = receipts.length > 0 ? new Date(receipts[receipts.length - 1].party_b_action_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'N/A';
+
   return (
-    <div className="container">
-      <div className="card">
-        <div className="profile-header">
-          <div className="profile-avatar-large">
-            {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : getInitials(profile.display_name || profile.handle)}
-          </div>
-          <div style={{flex:1}}>
-            <h2 style={{margin:0, display:'block'}}>{profile.display_name || profile.handle}</h2>
-            <p style={{margin:0, color:'var(--muted)'}}>@{profile.handle}</p>
-            {profile.tagline && <p style={{margin:'8px 0 0', fontStyle:'italic'}}>"{profile.tagline}"</p>}
+    <div>
+      <div className="container no-print">
+        <div className="eyebrow">Verified Profile</div>
+        <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:'16px', flexWrap:'wrap', marginBottom:'20px'}}>
+          <h1 style={{fontSize:'2.2rem', marginBottom:0}}>@{profile.handle}</h1>
+          <div style={{display:'flex', gap:'10px', flexWrap:'wrap'}}>
+            <button className="btn-outline btn-sm" onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Profile link copied!'); }}>Copy Link</button>
+            <button className="btn-success btn-sm" onClick={printProfile}>Download Profile PDF</button>
           </div>
         </div>
-        {profile.bio && <p style={{marginTop:'20px'}}>{profile.bio}</p>}
-      </div>
 
-      <div className="card">
-        <h2>Confirmed receipts ({receipts.length})</h2>
-        {receipts.length === 0 ? (
-          <p style={{color:'var(--muted)', marginTop:'12px'}}>No confirmed receipts yet.</p>
-        ) : receipts.map(r => (
-          <div key={r.id} style={{padding:'16px 0', borderBottom:'1px solid var(--border)'}}>
-            <div style={{display:'flex', justifyContent:'space-between', flexWrap:'wrap', gap:'8px'}}>
-              <strong style={{color:'var(--text-strong)'}}>{r.role}</strong>
-              <span style={{fontSize:'0.82rem', color:'var(--muted)', fontFamily:'JetBrains Mono'}}>{new Date(r.party_b_action_at).toLocaleDateString()}</span>
+        <div className="card">
+          <div className="profile-header">
+            <div className={`profile-avatar-large ${profile.is_verified ? 'verified' : ''}`}>
+              {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : getInitials(profile.display_name || profile.handle)}
             </div>
-            <p style={{fontStyle:'italic', margin:'8px 0 0', color:'var(--text)'}}>"{r.description}"</p>
+            <div style={{flex:1}}>
+              <div style={{display:'flex', alignItems:'center', gap:'10px', flexWrap:'wrap'}}>
+                <h2 style={{margin:0, display:'block'}}>{profile.display_name || profile.handle}</h2>
+                {profile.is_verified && <span className="pill verified">✓ Verified</span>}
+              </div>
+              <p style={{margin:'4px 0 0', color:'var(--muted)'}}>@{profile.handle}</p>
+              {profile.tagline && <p style={{margin:'8px 0 0', fontStyle:'italic'}}>"{profile.tagline}"</p>}
+            </div>
           </div>
-        ))}
+          {profile.bio && <p style={{marginTop:'20px'}}>{profile.bio}</p>}
+        </div>
+
+        {(profile.linkedin_url || profile.x_url || profile.github_url || profile.website_url) && (
+          <div className="card">
+            <h3>Links</h3>
+            <div style={{marginTop:'12px'}}>
+              {profile.linkedin_url && <a className="social-link" href={profile.linkedin_url} target="_blank" rel="noopener"><span className="icon">IN</span>{profile.linkedin_url.replace(/^https?:\/\//, '').replace(/^www\./, '')}<span className="arrow">↗</span></a>}
+              {profile.x_url && <a className="social-link" href={profile.x_url} target="_blank" rel="noopener"><span className="icon">X</span>{profile.x_url.replace(/^https?:\/\//, '').replace(/^www\./, '')}<span className="arrow">↗</span></a>}
+              {profile.github_url && <a className="social-link" href={profile.github_url} target="_blank" rel="noopener"><span className="icon">GH</span>{profile.github_url.replace(/^https?:\/\//, '').replace(/^www\./, '')}<span className="arrow">↗</span></a>}
+              {profile.website_url && <a className="social-link" href={profile.website_url} target="_blank" rel="noopener"><span className="icon">WEB</span>{profile.website_url.replace(/^https?:\/\//, '').replace(/^www\./, '')}<span className="arrow">↗</span></a>}
+            </div>
+          </div>
+        )}
+
+        <div className="stats-row">
+          <div className="stat-box">
+            <div className="stat-num">{receipts.length}</div>
+            <div className="stat-label">Receipts Confirmed</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-num">{uniqueClients}</div>
+            <div className="stat-label">Clients</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-num" style={{fontSize:'1rem'}}>{verifiedSince}</div>
+            <div className="stat-label">Verified Since</div>
+          </div>
+        </div>
+
+        <div className="card">
+          <h2>Confirmed Receipts ({receipts.length})</h2>
+          {receipts.length === 0 ? (
+            <p style={{color:'var(--muted)', marginTop:'12px'}}>No confirmed receipts yet.</p>
+          ) : receipts.map(r => (
+            <div key={r.id} style={{padding:'20px 0', borderBottom:'1px solid var(--border)'}}>
+              <div style={{display:'flex', justifyContent:'space-between', flexWrap:'wrap', gap:'8px', marginBottom:'8px'}}>
+                <strong style={{color:'var(--text-strong)', fontSize:'1.05rem'}}>{r.role}</strong>
+                <span style={{fontSize:'0.82rem', color:'var(--muted)', fontFamily:'JetBrains Mono'}}>{new Date(r.party_b_action_at).toLocaleDateString()}</span>
+              </div>
+              <p style={{fontStyle:'italic', margin:'8px 0', color:'var(--text)'}}>"{r.description}"</p>
+              <div style={{fontSize:'0.82rem', color:'var(--muted)', marginBottom:'12px'}}>
+                Confirmed by: <span className="mono" style={{color:'var(--text)'}}>{r.show_client_email ? r.party_b_email : maskEmail(r.party_b_email)}</span>
+              </div>
+              <button className="btn-outline btn-sm" onClick={() => printReceipt(r)}>View PDF</button>
+            </div>
+          ))}
+        </div>
+
+        <div style={{textAlign:'center', marginTop:'32px'}}>
+          <a href="/" style={{color:'var(--accent)', fontWeight:'600', textDecoration:'none'}}>← Back to Receipts</a>
+        </div>
       </div>
 
-      <div style={{textAlign:'center', marginTop:'32px'}}>
-        <a href="/" style={{color:'var(--accent)', fontWeight:'600', textDecoration:'none'}}>← Back to Receipts</a>
+      <div id="print-section" style={{display: printMode ? 'block' : 'none'}}>
+        {printMode?.type === 'receipt' && (
+          <div className="document-paper">
+            <h1>VERIFIED WORK RECEIPT</h1>
+            <div className="field"><strong>Date Issued:</strong><span className="underline">{new Date(printMode.receipt.created_at).toLocaleString()}</span></div>
+            <div className="field"><strong>Date Confirmed:</strong><span className="underline">{new Date(printMode.receipt.party_b_action_at).toLocaleString()}</span></div>
+            <div className="field"><strong>Builder:</strong><span className="underline">{profile.display_name || profile.handle} (@{profile.handle})</span></div>
+            <div className="field"><strong>Client:</strong><span className="underline">{printMode.receipt.show_client_email ? printMode.receipt.party_b_email : maskEmail(printMode.receipt.party_b_email)}</span></div>
+            <div className="field"><strong>Role:</strong><span className="underline">{printMode.receipt.role}</span></div>
+            <div className="field"><strong>Work Description:</strong><div className="receipt-text">"{printMode.receipt.description}"</div></div>
+            <div className="field"><strong>Status:</strong><span className="underline" style={{fontWeight:'bold', color:'green'}}>CONFIRMED</span></div>
+            <div className="field" style={{marginTop:'40px', fontSize:'0.85rem', color:'#666'}}><strong>Cryptographic Fingerprint:</strong> {printMode.receipt.receipt_hash}</div>
+            <div className="signatures">
+              <div className="signature-box">Builder Signature<br/><br/><br/><span style={{fontFamily:'monospace'}}>{profile.handle}</span></div>
+              <div className="signature-box">Client Signature<br/><br/><br/><span style={{fontFamily:'monospace'}}>{printMode.receipt.show_client_email ? printMode.receipt.party_b_email : maskEmail(printMode.receipt.party_b_email)}</span></div>
+            </div>
+          </div>
+        )}
+        {printMode?.type === 'profile' && (
+          <div className="document-paper">
+            <h1>VERIFIED WORK PROFILE</h1>
+            <div className="field"><strong>Name:</strong><span className="underline">{profile.display_name || profile.handle}</span></div>
+            <div className="field"><strong>Handle:</strong><span className="underline">@{profile.handle}</span></div>
+            {profile.tagline && <div className="field"><strong>Tagline:</strong><span className="underline">{profile.tagline}</span></div>}
+            {profile.bio && <div className="field"><strong>Bio:</strong><span className="underline">{profile.bio}</span></div>}
+            {(profile.linkedin_url || profile.x_url || profile.github_url || profile.website_url) && (
+              <div className="field">
+                <strong>Links:</strong>
+                <span className="underline" style={{display:'block', paddingTop:'6px'}}>
+                  {profile.linkedin_url && <>LinkedIn: {profile.linkedin_url}<br/></>}
+                  {profile.x_url && <>X: {profile.x_url}<br/></>}
+                  {profile.github_url && <>GitHub: {profile.github_url}<br/></>}
+                  {profile.website_url && <>Website: {profile.website_url}</>}
+                </span>
+              </div>
+            )}
+            <div className="field"><strong>Stats:</strong><span className="underline">{receipts.length} confirmed receipts · {uniqueClients} clients · Verified since {verifiedSince}</span></div>
+            <div className="field"><strong>Verified Badge:</strong><span className="underline">{profile.is_verified ? `YES — Verified on ${new Date(profile.verified_at).toLocaleDateString()}` : 'Not verified'}</span></div>
+            <div className="field" style={{marginTop:'30px'}}><strong>Confirmed Receipts:</strong></div>
+            {receipts.map((r, i) => (
+              <div key={r.id} style={{marginBottom:'20px', paddingLeft:'16px', borderLeft:'2px solid #000'}}>
+                <div style={{fontWeight:'600', fontFamily:'Inter', fontSize:'0.9rem'}}>{i + 1}. {r.role}</div>
+                <div style={{fontSize:'0.8rem', color:'#555', marginBottom:'6px'}}>Confirmed by {r.show_client_email ? r.party_b_email : maskEmail(r.party_b_email)} · {new Date(r.party_b_action_at).toLocaleDateString()}</div>
+                <div style={{fontStyle:'italic'}}>"{r.description}"</div>
+              </div>
+            ))}
+            <div className="field" style={{marginTop:'30px', fontSize:'0.85rem', color:'#666'}}>
+              <strong>Verified by Receipts</strong><br/>
+              receipts.vision-ktygroup.workers.dev/u/@{profile.handle}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
